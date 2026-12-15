@@ -6,12 +6,14 @@
 
 ## 安装
 
+先看 [宿主兼容性](docs/INSTALL.md#宿主兼容性)。使用其他 DSH/Cordis 版本时，别为了安装流萤而降级当前工作用的 DSH。
+
 1. 已安装并配置DSH；本轮只验证DSH 0.2.0-rc.2 / Cordis4.0.4、Windows x64。
 2. 从Releases取得匹配版本的Windows组件，解压到自己选择的固定目录，检查并运行其中的 `Configure-Windows.cmd`。
 3. 把仓库地址或发布的 `.tgz` 交给自己的DSH，先检查包和权限，再确认安装到所选Profile。不要给未知插件管理员权限。
 4. DSH启用插件后，运行组件中的 `Open-Firefly.cmd` 打开桌宠。没有启动DSH时会明确提示，不会偷偷启动第二个后台。
 
-插件包与Windows组件的正式下载入口：[v0.1.0 Release](https://github.com/yunshu205-create/firefly-dsh-plugin/releases/tag/v0.1.0)。下载时请一并保留 [第三方出处与授权范围](THIRD_PARTY_NOTICES.md)。
+插件包与Windows组件的正式下载入口：[v0.1.0 Release](https://github.com/yunshu205-create/firefly-dsh-plugin/releases/tag/v0.1.0)。解压和安装前先 [对照 SHA256](docs/INSTALL.md#下载与校验)，并保留 [第三方出处与授权范围](THIRD_PARTY_NOTICES.md)。
 
 完成Windows组件配置后，可把下面这段交给DSH：
 
@@ -28,7 +30,7 @@ https://github.com/yunshu205-create/firefly-dsh-plugin/releases/download/v0.1.0/
 
 仅克隆源码仓库没有角色资源与EXE；Windows组件包含桌宠、WebView2桥接DLL、页面和Live2D依赖，不只是一个EXE。它不包含Node/Python/DSH或声音权重。微软.NET4.8与WebView2 Runtime需系统已安装；本项目不自动安装系统组件。
 
-完整步骤、升级、数据位置与卸载：[安装说明](docs/INSTALL.md)。如果DSH不提供实时插件重载，按宿主提示重启相应Profile；不能假设所有版本都能自动安装Windows程序。
+安装后请 [确认桌宠实际收到一条回复](docs/INSTALL.md#首次启动验收)，不要只以 bundle 显示已启用为准。完整步骤、升级、数据位置与卸载：[安装说明](docs/INSTALL.md)。如果DSH不提供实时插件重载，按宿主提示重启相应Profile；不能假设所有版本都能自动安装Windows程序。
 
 卸载时让DSH调用 `plugin_manager`，参数为 `{"action":"remove_bundle","target":"firefly-dsh-plugin"}`；停用使用 `{"action":"set_bundle","target":"firefly-dsh-plugin","enabled":false}`。没有HMR时遵照宿主提示正常停止该Profile后再移除。用户记忆、日记和聊天不会由卸载脚本删除。
 
